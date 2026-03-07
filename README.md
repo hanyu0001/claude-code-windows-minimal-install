@@ -62,6 +62,46 @@ claude --version
 claude
 ```
 
+## 如何切换模型或代理
+
+这套脚本主要通过用户环境变量控制 Claude Code 使用的接口地址、模型和 API Key。
+
+### 临时切换当前会话
+
+如果你只是想在当前 PowerShell 窗口里临时切换，可以直接执行：
+
+```powershell
+$env:ANTHROPIC_MODEL = "你的新模型名"
+$env:ANTHROPIC_BASE_URL = "你的新接口地址"
+$env:ANTHROPIC_API_KEY = "你的新APIKey"
+```
+
+这种方式只对当前窗口生效，关掉 PowerShell 就失效。
+
+### 永久修改当前用户配置
+
+如果你想永久修改，直接在 PowerShell 命令行执行：
+
+```powershell
+[Environment]::SetEnvironmentVariable("ANTHROPIC_MODEL", "你的新模型名", "User")
+[Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "你的新接口地址", "User")
+[Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "你的新APIKey", "User")
+```
+
+执行完成后：
+
+1. 关闭当前 PowerShell
+2. 重新打开一个新窗口
+3. 再运行 `claude`
+
+你也可以先检查是否已经写入成功：
+
+```powershell
+echo $env:ANTHROPIC_MODEL
+echo $env:ANTHROPIC_BASE_URL
+echo $env:ANTHROPIC_API_KEY
+```
+
 ## 注意事项
 
 - 这个脚本需要管理员权限，因为会安装系统软件
